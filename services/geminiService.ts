@@ -158,7 +158,7 @@ Provide 3 key bullet points with specific insights, market data, and actionable 
   }
 };
 
-// 3. DEEP ANALYSIS
+// 3. DEEP ANALYSIS report
 export const runDeepAnalysis = async (input: ProjectInput, marketContext: string): Promise<string> => {
   try {
     const country = COUNTRIES.find(c => c.code === input.location);

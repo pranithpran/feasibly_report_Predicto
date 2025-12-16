@@ -9,6 +9,7 @@ interface Props {
   deepAnalysis: string;
 }
 
+
 export const ExportReport: React.FC<Props> = ({ projectInput, quickScan, marketData, deepAnalysis }) => {
   
   const generatePDFContent = () => {

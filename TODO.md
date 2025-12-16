@@ -1,0 +1,4 @@
+- [ ] Implement cost estimation using costMultiplier in analysis
+- [ ] Add cost calculation features to show adjusted budgets
+- [ ] Fix location display to show USD equivalents for better comparison
+- [ ] Update AI prompts to include cost estimations

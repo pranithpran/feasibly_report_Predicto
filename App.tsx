@@ -11,6 +11,7 @@ export default function App() {
   const [quickScanResult, setQuickScanResult] = useState<string | null>(null);
   const [marketData, setMarketData] = useState<MarketResearchResult | null>(null);
   const [deepAnalysisReport, setDeepAnalysisReport] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleAnalysisStart = async (input: ProjectInput) => {
     setCurrentInput(input);
@@ -18,6 +19,7 @@ export default function App() {
     setQuickScanResult(null);
     setMarketData(null);
     setDeepAnalysisReport(null);
+    setErrorMessage(null);
 
     try {
       // Step 1: Quick Scan (Parallel with next step start ideally, but sequential for clear UI flow here)
@@ -40,6 +42,7 @@ export default function App() {
     } catch (error) {
       console.error(error);
       setStage(AnalysisStage.ERROR);
+      setErrorMessage(error instanceof Error ? error.message : 'An unknown error occurred');
     }
   };
 
@@ -58,7 +61,7 @@ export default function App() {
             </h1>
           </div>
           <div className="text-sm text-slate-500 font-medium hidden sm:block">
-            Powered by Llama 3.2 3b
+            Powered by AI • Dynamic Analysis
           </div>
         </div>
       </header>
@@ -85,6 +88,7 @@ export default function App() {
               location={currentInput?.location}
               budget={currentInput?.budget}
               projectInput={currentInput || undefined}
+              errorMessage={errorMessage}
             />
           </div>
         </div>
